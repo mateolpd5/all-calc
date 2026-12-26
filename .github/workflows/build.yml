@@ -16,6 +16,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Descomprimir el proyecto
+        run: unzip -o ALL-CALC.zip -x ".github/*"
+
       - name: Probar los cálculos
         run: node tests/test.js
 
