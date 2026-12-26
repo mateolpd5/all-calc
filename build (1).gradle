@@ -1,0 +1,16 @@
+plugins { id 'com.android.application' }
+def ks = System.getenv('KEYSTORE_FILE')
+android {
+    namespace 'com.allcalc.app'
+    compileSdk 35
+    defaultConfig { applicationId 'com.allcalc.app'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
+    signingConfigs {
+        if (ks) release {
+            storeFile file(ks)
+            storePassword System.getenv('KEYSTORE_PASSWORD')
+            keyAlias System.getenv('KEY_ALIAS')
+            keyPassword System.getenv('KEY_PASSWORD')
+        }
+    }
+    buildTypes { release { if (ks) signingConfig signingConfigs.release } }
+}
